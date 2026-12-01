@@ -21,3 +21,8 @@
 
 .DS_Store
 **/.DS_Store
+
+*.keystore
+*.jks
+*.apk
+*.aab
