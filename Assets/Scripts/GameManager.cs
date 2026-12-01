@@ -39,11 +39,17 @@ public class GameManager : MonoBehaviour
     public AudioSource useBombAudio;
     public AudioSource gameOverAudio;
 
+    // 背景音乐处理
+    public AudioSource bgmAudio;
+    public float duckedBgmScale = 0.35f;
+    private float bgmNormalVolume;
+
 
 
     // Start is called before the first frame update
     void Start()
     {
+        bgmNormalVolume = bgmAudio.volume;
         ResumeGame();
     }
 
@@ -87,11 +93,18 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 0;
         gameState = GameState.Pause;
+
+        // 背景音乐调低音量
+        bgmAudio.volume = bgmNormalVolume * duckedBgmScale;
     }
     public void ResumeGame()
     {
         Time.timeScale = 1;
         gameState = GameState.Playing;
+
+        // 背景音乐恢复音量
+        bgmAudio.volume = bgmNormalVolume;
+
     }
 
     public bool IsPause()
@@ -146,11 +159,11 @@ public class GameManager : MonoBehaviour
 
         gameState = GameState.GameOver;
 
-        gameOverAudio.ignoreListenerVolume = true;
+        // gameOverAudio.ignoreListenerVolume = true;
         gameOverAudio.Play();
 
         // 静音
-        AudioListener.volume = 0;
+        // AudioListener.volume = 0;
 
         int bestScore = PlayerPrefs.GetInt("BestScore", 0);
         UIManager.Instance.ShowGameOverPanel(bestScore, score);
@@ -166,7 +179,7 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         // 恢复音量
-        AudioListener.volume = 1;
+        // AudioListener.volume = 1;
     }
     public void QuitGame()
     {
