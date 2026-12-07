@@ -29,6 +29,15 @@ public class Gun : MonoBehaviour
 
     void SpawnBullet()
     {
-        Instantiate(bulletPrefab, transform.position, transform.rotation);
+        
+        if(BulletPool.Instance == null){
+            Debug.LogError("场景中没有找到 BulletPool!");
+            return;
+        }
+
+        BulletPool.Instance.SpawnBullet(bulletPrefab, transform.position, transform.rotation);
+
+
+        // Instantiate(bulletPrefab, transform.position, transform.rotation);
     }
 }

@@ -20,7 +20,8 @@ public class Bullet : MonoBehaviour
 
         if(transform.position.y > 4.4f)
         {
-            Destroy(this.gameObject);
+            // Destroy(this.gameObject);
+            Despawn();
         }
     }
 
@@ -29,7 +30,17 @@ public class Bullet : MonoBehaviour
         if(collision.tag == "Enemy")
         {
             collision.SendMessage("TakeDamage");
-            Destroy(this.gameObject);
+            // Destroy(this.gameObject);
+            Despawn();
+        }
+    }
+
+    private void Despawn(){
+        if(BulletPool.Instance != null){
+            BulletPool.Instance.DespawnBullet(gameObject);
+        }
+        else{
+            Destroy(gameObject);
         }
     }
 
