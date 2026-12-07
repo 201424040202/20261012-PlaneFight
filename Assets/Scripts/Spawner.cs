@@ -43,20 +43,35 @@ public class Spawner : MonoBehaviour
 
     void SpawnEnemy0()
     {
-        float x = Random.Range(-1.98f, 1.98f);
-        Instantiate(enemy0Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+        SpawnEnemy(enemy0Prefab, -1.98f, 1.98f);
+        // float x = Random.Range(-1.98f, 1.98f);
+        // Instantiate(enemy0Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
     }
 
     void SpawnEnemy1()
     {
-        float x = Random.Range(-1.95f, 1.95f);
-        Instantiate(enemy1Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+        SpawnEnemy(enemy1Prefab, -1.95f, 1.95f);
+        // float x = Random.Range(-1.95f, 1.95f);
+        // Instantiate(enemy1Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
     }
 
     void SpawnEnemy2()
     {
-        float x = Random.Range(-1.46f, 1.46f);
-        Instantiate(enemy2Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+        SpawnEnemy(enemy2Prefab, -1.46f, 1.46f);
+        // float x = Random.Range(-1.46f, 1.46f);
+        // Instantiate(enemy2Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+    }
+
+    void SpawnEnemy(GameObject enemyPrefab, float minX, float maxX)
+    {
+        if(BulletPool.Instance == null)
+        {
+            Debug.LogError("场景中没有找到 BulletPool! ");
+            return;
+        }
+        float x = Random.Range(minX, maxX);
+        Vector3 position = new Vector3(x, transform.position.y, transform.position.z);
+        BulletPool.Instance.SpawnBullet(enemyPrefab, position, transform.rotation);
     }
 
     void SpawnAward1()

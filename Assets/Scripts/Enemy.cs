@@ -9,6 +9,8 @@ public class Enemy : MonoBehaviour
 
     public int hp = 1;
 
+    private int maxHp;
+
     private bool isPlayDamageAni = false;
     private bool isPlayDeathAni = false;
 
@@ -22,16 +24,46 @@ public class Enemy : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Sprite idleSprite;
 
+    private Collider2D enemyCollider;
+
     public int score = 100;
 
     public AudioSource deathAudio;
+
+    private void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        enemyCollider = GetComponent<Collider2D>();
+        idleSprite = spriteRenderer.sprite;
+        maxHp = hp;
+    }
+
+    private void OnEnable()
+    {
+        StopAllCoroutines();
+        hp = maxHp;
+        isPlayDamageAni = false;
+        isPlayDeathAni = false;
+        timer = 0;
+        currentFrame = 0;
+        spriteRenderer.enabled = true;
+        spriteRenderer.sprite = idleSprite;
+        if(enemyCollider != null)
+        {
+            enemyCollider.enabled = true;
+        }
+        if(deathAudio != null)
+        {
+            deathAudio.Stop();
+        }
+    }
 
 
     // Start is called before the first frame update
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        idleSprite = spriteRenderer.sprite;
+        // spriteRenderer = GetComponent<SpriteRenderer>();
+        // idleSprite = spriteRenderer.sprite;
     }
 
     // Update is called once per frame
@@ -54,22 +86,25 @@ public class Enemy : MonoBehaviour
 
         if (transform.position.y < -5.5f)
         {
-            Destroy(this.gameObject);
+            // Destroy(this.gameObject);
+            Despawn();
         }
 
     }
 
-    void PlayDamageAnimationUpdate()
+    private void PlayDamageAnimationUpdate()
     {
-        if (isPlayDamageAni == false) return;
+        if (!isPlayDamageAni){
+            return;
+        }
 
         timer += Time.deltaTime;
-        if(timer > 1/frameRate)
+        if(timer > 1f/frameRate)
         {
             currentFrame++;
-            timer -= 1 / frameRate;
+            timer -= 1f / frameRate;
         }
-        if (currentFrame>=damageSprites.Length)
+        if (currentFrame >= damageSprites.Length)
         {
             ResetIdleState();
         }
@@ -79,20 +114,24 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    void PlayDeathAnimationUpdate()
+    private void PlayDeathAnimationUpdate()
     {
-        if (isPlayDeathAni == false) return;
+        if (!isPlayDeathAni){
+            return;
+        }
 
         timer += Time.deltaTime;
-        if (timer > 1 / frameRate)
+        if (timer > 1f / frameRate)
         {
             currentFrame++;
-            timer -= 1 / frameRate;
+            timer -= 1f / frameRate;
         }
         if (currentFrame >= deathSprites.Length)
         {
             spriteRenderer.enabled = false;
-            Destroy(this.gameObject, 5);
+            isPlayDeathAni = false;
+            StartCoroutine(DespawnAfterDelay());
+            // Destroy(this.gameObject, 5);
         }
         else
         {
@@ -100,10 +139,16 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    void ResetIdleState()
+    private IEnumerator DespawnAfterDelay()
+    {
+        yield return new WaitForSeconds(5f);
+        Despawn();
+    }
+
+    private void ResetIdleState()
     {
         isPlayDamageAni = false;
-        this.spriteRenderer.sprite = idleSprite;
+        spriteRenderer.sprite = idleSprite;
         timer = 0;
         currentFrame = 0;
     }
@@ -132,13 +177,34 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    void Die()
+    private void Die()
     {
         ResetIdleState();
         isPlayDeathAni = true;
-        GetComponent<Collider2D>().enabled = false;
+
+        if(enemyCollider != null)
+        {
+            enemyCollider.enabled = false;
+        }
+
+        // GetComponent<Collider2D>().enabled = false;
         GameManager.Instance.AddScore(score);
-        deathAudio.Play();
+        if(deathAudio != null)
+        {
+            deathAudio.Play();
+        }
+    }
+
+    private void Despawn()
+    {
+        if(BulletPool.Instance != null)
+        {
+            BulletPool.Instance.DespawnBullet(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 
 }
