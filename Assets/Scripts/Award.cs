@@ -29,8 +29,18 @@ public class Award : MonoBehaviour
 
         if(transform.position.y < -4.8f)
         {
-            Destroy(this.gameObject);
+            // Destroy(this.gameObject);
+            Despawn();
         }
 
+    }
+
+    private void Despawn(){
+        if(BulletPool.Instance != null){
+            BulletPool.Instance.DespawnBullet(gameObject);
+        }
+        else{
+            Destroy(gameObject);
+        }
     }
 }

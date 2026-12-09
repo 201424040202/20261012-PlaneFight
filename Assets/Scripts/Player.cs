@@ -176,7 +176,14 @@ public class Player : MonoBehaviour
                 getBombAudio.Play();
                 GameManager.Instance.AddBomb();
             }
-            Destroy(collision.gameObject);
+            if(BulletPool.Instance != null)
+            {
+                BulletPool.Instance.DespawnBullet(collision.gameObject);
+            }
+            else
+            {
+                Destroy(collision.gameObject);
+            }
         }
 
         // 无敌时无法和敌人发生碰撞

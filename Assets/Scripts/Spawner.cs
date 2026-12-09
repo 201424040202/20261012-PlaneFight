@@ -43,39 +43,24 @@ public class Spawner : MonoBehaviour
 
     void SpawnEnemy0()
     {
-        // SpawnEnemy(enemy0Prefab, -1.98f, 1.98f);
-        SpawnEnemy(enemy0Prefab);
+        SpawnObject(enemy0Prefab);
     }
 
     void SpawnEnemy1()
     {
-        // SpawnEnemy(enemy1Prefab, -1.95f, 1.95f);
-        SpawnEnemy(enemy1Prefab);
+        SpawnObject(enemy1Prefab);
     }
 
     void SpawnEnemy2()
     {
-        // SpawnEnemy(enemy2Prefab, -1.46f, 1.46f);
-        SpawnEnemy(enemy2Prefab);
+        SpawnObject(enemy2Prefab);
     }
 
-    // void SpawnEnemy(GameObject enemyPrefab, float minX, float maxX)
-    // {
-    //     if(BulletPool.Instance == null)
-    //     {
-    //         Debug.LogError("场景中没有找到 BulletPool! ");
-    //         return;
-    //     }
-    //     float x = Random.Range(minX, maxX);
-    //     Vector3 position = new Vector3(x, transform.position.y, transform.position.z);
-    //     BulletPool.Instance.SpawnBullet(enemyPrefab, position, transform.rotation);
-    // }
-
-    void SpawnEnemy(GameObject enemyPrefab)
+    void SpawnObject(GameObject objectPrefab)
     {
-        if(enemyPrefab == null)
+        if(objectPrefab == null)
         {
-            Debug.LogError("敌人预制体为空！");
+            Debug.LogError("Spawner预制体为空！");
             return;
         }
         if(BulletPool.Instance == null)
@@ -94,10 +79,10 @@ public class Spawner : MonoBehaviour
         Vector3 leftEdge = mainCamera.ViewportToWorldPoint(new Vector3(0f, 0.5f, cameraDistance));
         Vector3 rightEdge = mainCamera.ViewportToWorldPoint(new Vector3(1f, 0.5f, cameraDistance));
         Vector3 topEdge = mainCamera.ViewportToWorldPoint(new Vector3(0.5f, 1f, cameraDistance));
-        SpriteRenderer spriteRenderer = enemyPrefab.GetComponentInChildren<SpriteRenderer>();
+        SpriteRenderer spriteRenderer = objectPrefab.GetComponentInChildren<SpriteRenderer>();
         if(spriteRenderer == null || spriteRenderer.sprite == null)
         {
-            Debug.LogError("敌人预制体上没有可用的 SpriteRenderer。", enemyPrefab);
+            Debug.LogError("Spawner预制体上没有可用的 SpriteRenderer。", objectPrefab);
             return;
         }
         Vector3 spriteSize = spriteRenderer.sprite.bounds.extents;
@@ -108,31 +93,28 @@ public class Spawner : MonoBehaviour
         float maxX = rightEdge.x - halfWidth;
         if(minX > maxX)
         {
-            Debug.LogError("敌人宽度大于摄像机可见区域。", enemyPrefab);
+            Debug.LogError("Spawner预制体宽度大于摄像机可见区域。", objectPrefab);
             return;
         }
         float x = Random.Range(minX, maxX);
         float y = topEdge.y + halfHeight;
         Vector3 spawnPosition = new Vector3(x, y, topEdge.z);
-        BulletPool.Instance.SpawnBullet(enemyPrefab, spawnPosition, transform.rotation);
+        BulletPool.Instance.SpawnBullet(objectPrefab, spawnPosition, transform.rotation);
     }
 
     void SpawnAward1()
     {
-        float x = Random.Range(-1.96f, 1.96f);
-        Instantiate(award1Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+        SpawnObject(award1Prefab);
     }
 
     void SpawnAward2()
     {
-        float x = Random.Range(-1.96f, 1.96f);
-        Instantiate(award2Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+        SpawnObject(award2Prefab);
     }
 
     void SpawnAward3()
     {
-        float x = Random.Range(-1.96f, 1.96f);
-        Instantiate(award3Prefab, new Vector3(x, transform.position.y, transform.position.z), transform.rotation);
+        SpawnObject(award3Prefab);
     }
 
 }
