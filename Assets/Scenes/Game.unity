@@ -2611,18 +2611,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6dc26dd135a8248e5bc9995ac49abab1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy0Prefab: {fileID: 6771028708727599818, guid: 6b9c2df73cd694eb78d97d3f51f65921, type: 3}
-  enemy0SpawnInterval: 1
-  enemy1Prefab: {fileID: 132597759961875316, guid: 4748b0a10222e46e5aa2c3ddeaca8cd6, type: 3}
-  enemy1SpawnInterval: 5
-  enemy2Prefab: {fileID: 7439545486695069439, guid: 8526d52e219b34e4eb8d9f3219f539ac, type: 3}
-  enemy2SpawnInterval: 10
-  award1Prefab: {fileID: 1093726474436493046, guid: 5a1156f4ddf154b5385147fba9305d44, type: 3}
-  award1SpawnInterval: 8
-  award2Prefab: {fileID: 756572751635747814, guid: 25f78a39ed7d940bf83992a3e6b35913, type: 3}
-  award2SpawnInterval: 13
-  award3Prefab: {fileID: 7305217233242451808, guid: 21495b16a19ad4840ae01650168dfdd9, type: 3}
-  award3SpawnInterval: 17
+  spawnConfigs:
+  - prefab: {fileID: 6771028708727599818, guid: 6b9c2df73cd694eb78d97d3f51f65921, type: 3}
+    firstDelay: 1
+    interval: 1
+  - prefab: {fileID: 132597759961875316, guid: 4748b0a10222e46e5aa2c3ddeaca8cd6, type: 3}
+    firstDelay: 2
+    interval: 5
+  - prefab: {fileID: 7439545486695069439, guid: 8526d52e219b34e4eb8d9f3219f539ac, type: 3}
+    firstDelay: 3
+    interval: 10
+  - prefab: {fileID: 1093726474436493046, guid: 5a1156f4ddf154b5385147fba9305d44, type: 3}
+    firstDelay: 4
+    interval: 8
+  - prefab: {fileID: 756572751635747814, guid: 25f78a39ed7d940bf83992a3e6b35913, type: 3}
+    firstDelay: 5
+    interval: 13
+  - prefab: {fileID: 7305217233242451808, guid: 21495b16a19ad4840ae01650168dfdd9, type: 3}
+    firstDelay: 6
+    interval: 17
 --- !u!1 &1637110404
 GameObject:
   m_ObjectHideFlags: 0
