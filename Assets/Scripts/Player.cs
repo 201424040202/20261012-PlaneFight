@@ -94,11 +94,12 @@ public class Player : MonoBehaviour
 
     void MoveUpdate()
     {
-        if (GameManager.Instance.IsPause())
+        if (GameManager.Instance.IsPause() || !GameManager.Instance.IsAlive())
         {
+            isMouseDown = false;
             return;
         }
-        if (!GameManager.Instance.IsAlive()) return;
+        // if (!GameManager.Instance.IsAlive()) return;
 
         if (Input.GetMouseButtonDown(0))
         {
