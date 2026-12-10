@@ -297,4 +297,22 @@ public class Player : MonoBehaviour
         spriteRenderer.enabled = true;
         isInvincible = false;
     }
+
+    // 透明度版本
+    // IEnumerator BlinkEffect()
+    // {
+    //     Color originalColor = spriteRenderer.color;
+    //     Color fadedColor = originalColor;
+    //     fadedColor.a = originalColor.a * 0.0f;
+    //     bool isFaded = false;
+    //     while(invincibleTimer < invincibleTime)
+    //     {
+    //         spriteRenderer.color = isFaded ? originalColor : fadedColor;
+    //         isFaded = !isFaded;
+    //         yield return new WaitForSeconds(blinkInterval);
+    //         invincibleTimer += blinkInterval;
+    //     }
+    //     spriteRenderer.color = originalColor;
+    //     isInvincible = false;
+    // }
 }
