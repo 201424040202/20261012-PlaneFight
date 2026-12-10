@@ -176,9 +176,9 @@ public class Player : MonoBehaviour
                 getBombAudio.Play();
                 GameManager.Instance.AddBomb();
             }
-            if(BulletPool.Instance != null)
+            if(GameObjectPool.Instance != null)
             {
-                BulletPool.Instance.DespawnBullet(collision.gameObject);
+                GameObjectPool.Instance.Despawn(collision.gameObject);
             }
             else
             {

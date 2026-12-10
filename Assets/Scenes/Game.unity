@@ -1079,7 +1079,7 @@ GameObject:
   - component: {fileID: 487693954}
   - component: {fileID: 487693953}
   m_Layer: 0
-  m_Name: BulletPoolManager
+  m_Name: PoolManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

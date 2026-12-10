@@ -197,9 +197,9 @@ public class Enemy : MonoBehaviour
 
     private void Despawn()
     {
-        if(BulletPool.Instance != null)
+        if(GameObjectPool.Instance != null)
         {
-            BulletPool.Instance.DespawnBullet(gameObject);
+            GameObjectPool.Instance.Despawn(gameObject);
         }
         else
         {

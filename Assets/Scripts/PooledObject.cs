@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PooledBullet : MonoBehaviour
+public class PooledObject : MonoBehaviour
 {
 
     public GameObject Prefab;

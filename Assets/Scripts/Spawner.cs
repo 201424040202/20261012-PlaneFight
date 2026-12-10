@@ -65,16 +65,16 @@ public class Spawner : MonoBehaviour
             Debug.LogError("生成预制体为空！");
             return;
         }
-        if(BulletPool.Instance == null)
+        if(GameObjectPool.Instance == null)
         {
-            Debug.LogError("场景中没有找到 BulletPool! ");
+            Debug.LogError("场景中没有找到 GameObjectPool! ");
             return;
         }
         if(!TryGetSpawnPosition(objectPrefab, out Vector3 spawnPosition))
         {
             return;
         }
-        BulletPool.Instance.SpawnBullet(objectPrefab, spawnPosition, transform.rotation);
+        GameObjectPool.Instance.Spawn(objectPrefab, spawnPosition, transform.rotation);
     }
 
     bool TryGetSpawnPosition(GameObject objectPrefab, out Vector3 spawnPosition)

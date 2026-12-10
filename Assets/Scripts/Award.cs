@@ -36,8 +36,8 @@ public class Award : MonoBehaviour
     }
 
     private void Despawn(){
-        if(BulletPool.Instance != null){
-            BulletPool.Instance.DespawnBullet(gameObject);
+        if(GameObjectPool.Instance != null){
+            GameObjectPool.Instance.Despawn(gameObject);
         }
         else{
             Destroy(gameObject);

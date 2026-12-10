@@ -23,19 +23,19 @@ public class Gun : MonoBehaviour
         if(timer >= 1 / spawnRate)
         {
             timer -= 1 / spawnRate;
-            SpawnBullet();
+            Spawn();
         }
     }
 
-    void SpawnBullet()
+    void Spawn()
     {
         
-        if(BulletPool.Instance == null){
-            Debug.LogError("场景中没有找到 BulletPool!");
+        if(GameObjectPool.Instance == null){
+            Debug.LogError("场景中没有找到 GameObjectPool!");
             return;
         }
 
-        BulletPool.Instance.SpawnBullet(bulletPrefab, transform.position, transform.rotation);
+        GameObjectPool.Instance.Spawn(bulletPrefab, transform.position, transform.rotation);
 
 
         // Instantiate(bulletPrefab, transform.position, transform.rotation);
